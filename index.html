@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Chemistry Methodology - Part 8</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #fffde7; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #fbc02d, #f9a825); color: #333; padding: 25px; text-align: center; }
+        .timer-bar { background: #fff9c4; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #fff176; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #fbc02d; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #fffde7; border-color: #fbc02d; }
+        #submit-btn { width: 100%; padding: 15px; background: #fbc02d; color: #333; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #fbc02d; color: #333; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #fbc02d; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Chemistry Pedagogy: Part 8</h1>
+        <p>Methods, Planning & Evaluation (బోధనా పద్ధతులు, ప్రణాళిక, మూల్యాంకనం) - Bilingual Test</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #f57f17; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు సమర్పించండి</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2>Chemistry Section Complete!</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test / మళ్ళీ వ్రాయండి</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. Which teaching method is most suitable for showing the reaction between an acid and a base? | ఆమ్లం, క్షారాల మధ్య చర్యను చూపించడానికి అత్యంత అనువైన బోధనా పద్ధతి ఏది?", options: ["Lecture method | ఉపన్యాస పద్ధతి", "Demonstration method | ప్రదర్శన పద్ధతి", "Historical method | చారిత్రక పద్ధతి", "Project method | ప్రాజెక్ట్ పద్ధతి"], correct: 1 },
+        { q: "2. The primary objective of teaching Chemistry is to develop: | రసాయన శాస్త్ర బోధన యొక్క ప్రధాన ఉద్దేశ్యం దేనిని అభివృద్ధి చేయడం?", options: ["Memory skills | జ్ఞాపకశక్తి", "Scientific temper | శాస్త్రీయ దృక్పథం", "Drawing skills | చిత్రకళ నైపుణ్యం", "Writing speed | వ్రాసే వేగం"], correct: 1 },
+        { q: "3. 'Learning by doing' is the fundamental principle of: | 'చేస్తూ నేర్చుకోవడం' అనేది ఏ పద్ధతి యొక్క ప్రాథమిక సూత్రం?", options: ["Textbook method | పాఠ్యపుస్తక పద్ధతి", "Laboratory method | ప్రయోగశాల పద్ధతి", "Lecture method | ఉపన్యాస పద్ధతి", "None | ఏదీ కాదు"], correct: 1 },
+        { q: "4. NCF 2005 suggests that science education should be: | విజ్ఞాన శాస్త్ర విద్య ఎలా ఉండాలని NCF 2005 సూచిస్తుంది?", options: ["Teacher centered | ఉపాధ్యాయ కేంద్రితంగా", "Learner centered | విద్యార్థి కేంద్రితంగా", "Exam centered | పరీక్షా కేంద్రితంగా", "Textbook centered | పాఠ్యపుస్తక కేంద్రితంగా"], correct: 1 },
+        { q: "5. In Bloom's Taxonomy, 'Application' objective means: | బ్లూమ్స్ వర్గీకరణలో 'అన్వయం' అంటే ఏమిటి?", options: ["Recalling facts | విషయాలను గుర్తుకు తెచ్చుకోవడం", "Using knowledge in new situations | జ్ఞానాన్ని కొత్త సందర్భాల్లో ఉపయోగించడం", "Defining terms | నిర్వచనాలు చెప్పడం", "None | ఏదీ కాదు"], correct: 1 },
+        { q: "6. Which is a visual aid used in Chemistry teaching? | రసాయన శాస్త్ర బోధనలో వాడే దృశ్యోపకరణం ఏది?", options: ["Radio | రేడియో", "Tape recorder | టేప్ రికార్డర్", "Charts and Models | చార్టులు మరియు నమూనాలు", "None | ఏదీ కాదు"], correct: 2 },
+        { q: "7. A teacher plans the entire year's syllabus in: | ఉపాధ్యాయుడు సంవత్సరం మొత్తం సిలబస్ ను దేనిలో ప్రణాళిక చేస్తాడు?", options: ["Unit plan | యూనిట్ ప్రణాళిక", "Lesson plan | పాఠ్య ప్రణాళిక", "Annual plan | వార్షిక ప్రణాళిక", "Daily plan | రోజువారీ ప్రణాళిక"], correct: 2 },
+        { q: "8. Continuous and Comprehensive Evaluation (CCE) focuses on: | నిరంతర సమగ్ర మూల్యాంకనం (CCE) దేనిపై దృష్టి పెడుతుంది?", options: ["Scholastic areas | విద్యా విషయక రంగాలు", "Co-scholastic areas | సహ విద్యా విషయక రంగాలు", "Both A and B | A మరియు B రెండూ", "Final exams only | వార్షిక పరీక్షలు మాత్రమే"], correct: 2 },
+        { q: "9. To identify the learning difficulties of a student, we use: | విద్యార్థి అభ్యసన లోపాలను గుర్తించడానికి ఏ పరీక్షను వాడతారు?", options: ["Aptitude test | సామర్థ్య పరీక్ష", "Diagnostic test | లోప నిర్ధారణ పరీక్ష", "Achievement test | సాధనా పరీక్ష", "Oral test | మౌఖిక పరీక్ష"], correct: 1 },
+        { q: "10. Which is a three-dimensional (3D) teaching aid? | త్రిమితీయ (3D) బోధనోపకరణం ఏది?", options: ["Blackboard | నల్లబల్ల", "Model of an atom | పరమాణు నమూనా", "Flash cards | ఫ్లాష్ కార్డులు", "Pictures | చిత్రాలు"], correct: 1 },
+        { q: "11. 'Heuristic method' was proposed by: | 'అన్వేషణ పద్ధతి'ని ప్రతిపాదించింది ఎవరు?", options: ["Armstrong | ఆర్మ్‌స్ట్రాంగ్", "Dewey | డ్యూయీ", "Kilpatrick | కిల్‌పాట్రిక్", "Bloom | బ్లూమ్"], correct: 0 },
+        { q: "12. In a Science lab, safety is the priority. Which is essential? | సైన్స్ ల్యాబ్ లో భద్రత ముఖ్యం. ఏది తప్పనిసరి?", options: ["First aid kit | ప్రథమ చికిత్స పెట్టి", "Television | టెలివిజన్", "Music player | మ్యూజిక్ ప్లేయర్", "None | ఏదీ కాదు"], correct: 0 },
+        { q: "13. Formative assessment is done: | నిర్మాణాత్మక మూల్యాంకనం ఎప్పుడు చేస్తారు?", options: ["At the end of year | సంవత్సరం చివరలో", "During the teaching process | బోధనా ప్రక్రియ జరుగుతున్నప్పుడు", "Before school starts | పాఠశాల ప్రారంభానికి ముందు", "None | ఏదీ కాదు"], correct: 1 },
+        { q: "14. Evaluation that determines a student's final grade is: | విద్యార్థి తుది గ్రేడ్ ను నిర్ణయించే మూల్యాంకనం ఏది?", options: ["Formative | నిర్మాణాత్మక", "Summative | సంగ్రహణాత్మక", "Diagnostic | లోప నిర్ధారణ", "Placement | ప్లేస్‌మెంట్"], correct: 1 },
+        { q: "15. The 'Blue Print' of a question paper provides weightage to: | ప్రశ్నపత్రం బ్లూ ప్రింట్ దేనికి భారత్వాన్ని ఇస్తుంది?", options: ["Objectives | లక్ష్యాలు", "Content | పాఠ్యాంశాలు", "Types of questions | ప్రశ్నల రకాలు", "All of the above | పైవన్నీ"], correct: 3 },
+        { q: "16. Which method is best for small classes and complex experiments? | చిన్న తరగతులకు మరియు క్లిష్టమైన ప్రయోగాలకు ఏ పద్ధతి ఉత్తమం?", options: ["Lecture method | ఉపన్యాస పద్ధతి", "Demonstration method | ప్రదర్శన పద్ధతి", "Project method | ప్రాజెక్ట్ పద్ధతి", "Heuristic method | అన్వేషణ పద్ధతి"], correct: 1 },
+        { q: "17. Science fairs develop ____ in students. | సైన్స్ ఫెయిర్లు విద్యార్థులలో దేనిని పెంపొందిస్తాయి?", options: ["Laziness | బద్ధకం", "Creativity | సృజనాత్మకత", "Fear | భయం", "None | ఏదీ కాదు"], correct: 1 },
+        { q: "18. Unit plan is a collection of: | యూనిట్ ప్రణాళిక వేటి సమూహం?", options: ["Daily plans | రోజువారీ ప్రణాళికలు", "Related lessons | సంబంధిత పాఠాలు", "Annual plans | వార్షిక ప్రణాళికలు", "None | ఏదీ కాదు"], correct: 1 },
+        { q: "19. The word 'Science' comes from 'Scientia', which means: | 'సైన్స్' అనే పదం 'Scientia' నుండి వచ్చింది. దాని అర్థం:", options: ["To do | చేయడం", "To know | తెలుసుకోవడం", "To see | చూడటం", "To think | ఆలోచించడం"], correct: 1 },
+        { q: "20. The target of 'Affective domain' is: | 'భావావేశ రంగం' యొక్క లక్ష్యం ఏమిటి?", options: ["Mental skills | మానసిక నైపుణ్యాలు", "Physical skills | శారీరక నైపుణ్యాలు", "Attitudes and Values | వైఖరులు మరియు విలువలు", "Knowledge | జ్ఞానం"], correct: 2 },
+        { q: "21. Which teaching aid uses both sight and sound? | దృశ్య మరియు శ్రవణ జ్ఞానేంద్రియాలు రెండింటినీ వాడేది ఏది?", options: ["Charts | చార్టులు", "Radio | రేడియో", "Television/Computer | టెలివిజన్/కంప్యూటర్", "None | ఏదీ కాదు"], correct: 2 },
+        { q: "22. Inductive method moves from: | ఆగమన పద్ధతి (Inductive method) ఎలా సాగుతుంది?", options: ["General to Specific | సాధారణం నుండి ప్రత్యేకం", "Specific to General | ప్రత్యేకం నుండి సాధారణం", "Abstract to Concrete | అమూర్తం నుండి మూర్తం", "None | ఏదీ కాదు"], correct: 1 },
+        { q: "23. A lesson plan is prepared for: | పాఠ్య ప్రణాళిక (Lesson plan) దేనికోసం తయారుచేస్తారు?", options: ["One month | ఒక నెల కోసం", "One year | ఒక సంవత్సరం కోసం", "One period | ఒక పీరియడ్ కోసం", "One week | ఒక వారం కోసం"], correct: 2 },
+        { q: "24. The main aim of 'Remedial teaching' is: | 'ఉపచార బోధన' (Remedial teaching) ప్రధాన ఉద్దేశ్యం:", options: ["To finish syllabus | సిలబస్ పూర్తి చేయడం", "To help slow learners | వెనుకబడిన విద్యార్థులకు సహాయపడటం", "To punish students | విద్యార్థులను శిక్షించడం", "None | ఏదీ కాదు"], correct: 1 },
+        { q: "25. Which is the highest level of Bloom's cognitive domain? | బ్లూమ్స్ జ్ఞానాత్మక రంగంలో అత్యున్నత స్థాయి ఏది?", options: ["Knowledge | జ్ఞానం", "Application | అన్వయం", "Evaluation | మూల్యాంకనం", "Analysis | విశ్లేషణ"], correct: 2 },
+        { q: "26. Science is a 'Body of Knowledge' and also a: | సైన్స్ అనేది ఒక జ్ఞాన భాండాగారం మరియు ఒక:", options: ["Story | కథ", "Process | ప్రక్రియ", "Dream | కల", "None | ఏదీ కాదు"], correct: 1 },
+        { q: "27. To teach about 'Chemical reactions', which is most effective? | 'రసాయన చర్యల' గురించి బోధించడానికి ఏది అత్యంత ప్రభావవంతమైనది?", options: ["Oral explanation | నోటి మాటలతో వివరించడం", "Practical experiment | ప్రయోగాత్మక ప్రదర్శన", "Reading from book | పుస్తకం చదివించడం", "None | ఏదీ కాదు"], correct: 1 },
+        { q: "28. 'Aims' are long term, whereas 'Objectives' are: | 'ఉద్దేశ్యాలు' దీర్ఘకాలికమైనవి, కానీ 'లక్ష్యాలు' ఎలా ఉంటాయి?", options: ["Short term/Immediate | స్వల్పకాలికం/తక్షణమే లభించేవి", "Lifetime targets | జీవిత కాల లక్ష్యాలు", "Unreachable | అందుకోలేనివి", "None | ఏదీ కాదు"], correct: 0 },
+        { q: "29. Why is a field trip useful in science? | సైన్స్ లో క్షేత్ర పర్యటన ఎందుకు ఉపయోగపడుతుంది?", options: ["For fun | వినోదం కోసం", "For direct observation | ప్రత్యక్ష పరిశీలన కోసం", "To skip school | బడికి వెళ్ళకుండా ఉండటానికి", "None | ఏదీ కాదు"], correct: 1 },
+        { q: "30. Evaluation should be: | మూల్యాంకనం ఎలా ఉండాలి?", options: ["Once a year | సంవత్సరానికి ఒకసారి", "Continuous | నిరంతరాయంగా", "Very hard | చాలా కఠినంగా", "None | ఏదీ కాదు"], correct: 1 }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Question ${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `Chemistry & Pedagogy Complete! Score: ${score}/30. Great Job!`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
